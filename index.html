@@ -134,12 +134,6 @@
       opacity: 0.85;
     }
 
-    .btn-connect {
-      background: #1b8a4b;
-      color: #ffffff;
-      margin-bottom: 10px;
-    }
-
     .btn-primary {
       background: var(--primary);
       color: #ffffff;
@@ -281,9 +275,6 @@
     </div>
 
     <div id="actionButtons" style="display:none;">
-      <button class="btn btn-connect" id="connectWifiBtn">
-        📶 Open Phone Wi-Fi Settings
-      </button>
       <button class="btn btn-primary" id="openScannerBtn">
         📷 Scan Wi-Fi QR Code
       </button>
@@ -329,7 +320,6 @@
         passRow: document.getElementById('passRow'),
         copyPassBtn: document.getElementById('copyPassBtn'),
         actionButtons: document.getElementById('actionButtons'),
-        connectWifiBtn: document.getElementById('connectWifiBtn'),
         openScannerBtn: document.getElementById('openScannerBtn'),
         retryBtn: document.getElementById('retryBtn'),
         scannerOverlay: document.getElementById('scannerOverlay'),
@@ -472,15 +462,6 @@
         showToast('Connect to Wi-Fi now — checking connection...');
         checkConnection();
       }
-
-      el.connectWifiBtn.addEventListener('click', () => {
-        const isAndroid = /Android/i.test(navigator.userAgent);
-        if (isAndroid) {
-          window.location.href = 'intent://#Intent;action=android.settings.WIFI_SETTINGS;end';
-        } else {
-          showToast('Turn on Wi-Fi in your phone Settings and connect to ' + (ssid || 'restaurant Wi-Fi'));
-        }
-      });
 
       el.copyPassBtn.addEventListener('click', () => {
         const text = el.wifiPass.textContent;
