@@ -160,35 +160,41 @@
 
       let isRedirecting = false;
 
-      async function checkConnection() {
-        if (isRedirecting) return true;
-        try {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 1200);
-          const res = await fetch(healthApiUrl, {
-            mode: 'cors',
-            cache: 'no-store',
-            signal: controller.signal,
-          });
-          clearTimeout(timer);
-          if (res.ok) {
-            isRedirecting = true;
-            el.iconBox.className = 'icon-container connected';
-            el.iconBox.textContent = '✅';
-            el.titleText.textContent = 'Connected! Opening Menu...';
-            el.subText.textContent = 'Redirecting to Table ' + table + ' order page.';
-            el.loaderSpinner.style.display = 'none';
-            el.iconBox.style.display = 'flex';
-            window.location.replace(targetMenuUrl);
-            return true;
+      function pingLocalServer(callback) {
+        if (isRedirecting) return;
+        let done = false;
+        const img = new Image();
+        const timer = setTimeout(() => {
+          if (!done) {
+            done = true;
+            img.src = '';
+            callback(false);
           }
-        } catch (_) {}
-        return false;
+        }, 1200);
+
+        img.onload = img.onerror = function () {
+          if (!done) {
+            done = true;
+            clearTimeout(timer);
+            callback(true);
+          }
+        };
+
+        img.src = healthApiUrl + '?t=' + Date.now();
       }
 
-      async function initCheck() {
-        const connected = await checkConnection();
-        if (!connected) {
+      function handleConnectionResult(connected) {
+        if (isRedirecting) return;
+        if (connected) {
+          isRedirecting = true;
+          el.iconBox.className = 'icon-container connected';
+          el.iconBox.textContent = '✅';
+          el.titleText.textContent = 'Connected! Opening Menu...';
+          el.subText.textContent = 'Redirecting to Table ' + table + ' order page.';
+          el.loaderSpinner.style.display = 'none';
+          el.iconBox.style.display = 'flex';
+          window.location.replace(targetMenuUrl);
+        } else {
           showWifiAssistant();
         }
       }
@@ -202,18 +208,31 @@
           el.wifiSsid.textContent = ssid;
           el.wifiBox.style.display = 'block';
         }
+      }
 
-        // Fast background checking every 800ms
-        setInterval(checkConnection, 800);
-
-        // Instant check when network state changes or tab becomes visible again
-        window.addEventListener('online', checkConnection);
-        document.addEventListener('visibilitychange', () => {
-          if (!document.hidden) checkConnection();
+      function startPolling() {
+        pingLocalServer((connected) => {
+          if (connected) {
+            handleConnectionResult(true);
+          } else {
+            handleConnectionResult(false);
+            setInterval(() => {
+              if (!isRedirecting) {
+                pingLocalServer((ok) => {
+                  if (ok) handleConnectionResult(true);
+                });
+              }
+            }, 800);
+          }
         });
       }
 
-      initCheck();
+      window.addEventListener('online', () => startPolling());
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !isRedirecting) startPolling();
+      });
+
+      startPolling();
     })();
   </script>
 </body>
