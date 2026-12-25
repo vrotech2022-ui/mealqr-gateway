@@ -158,23 +158,28 @@
         wifiSsid: document.getElementById('wifiSsid'),
       };
 
+      let isRedirecting = false;
+
       async function checkConnection() {
+        if (isRedirecting) return true;
         try {
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 1800);
+          const timer = setTimeout(() => controller.abort(), 1200);
           const res = await fetch(healthApiUrl, {
             mode: 'cors',
+            cache: 'no-store',
             signal: controller.signal,
           });
           clearTimeout(timer);
           if (res.ok) {
+            isRedirecting = true;
             el.iconBox.className = 'icon-container connected';
             el.iconBox.textContent = '✅';
             el.titleText.textContent = 'Connected! Opening Menu...';
             el.subText.textContent = 'Redirecting to Table ' + table + ' order page.';
             el.loaderSpinner.style.display = 'none';
             el.iconBox.style.display = 'flex';
-            window.location.href = targetMenuUrl;
+            window.location.replace(targetMenuUrl);
             return true;
           }
         } catch (_) {}
@@ -197,7 +202,15 @@
           el.wifiSsid.textContent = ssid;
           el.wifiBox.style.display = 'block';
         }
-        setInterval(checkConnection, 2000);
+
+        // Fast background checking every 800ms
+        setInterval(checkConnection, 800);
+
+        // Instant check when network state changes or tab becomes visible again
+        window.addEventListener('online', checkConnection);
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) checkConnection();
+        });
       }
 
       initCheck();
