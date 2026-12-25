@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Connect to Restaurant Wi-Fi</title>
+  <title>Connect your wifi with restaurant</title>
   <style>
     :root {
       --bg: #f7f5f0;
@@ -12,8 +12,6 @@
       --text: #1f1b18;
       --muted: #6f665e;
       --primary: #d94e28;
-      --primary-dark: #b73b1a;
-      --success: #1b8a4b;
       --border: #e5dfd5;
       --shadow: 0 8px 24px rgba(31, 27, 24, 0.08);
       --radius: 16px;
@@ -39,26 +37,26 @@
 
     .card {
       width: 100%;
-      max-width: 440px;
+      max-width: 420px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 28px 24px;
+      padding: 32px 24px;
       box-shadow: var(--shadow);
       text-align: center;
     }
 
     .icon-container {
-      width: 72px;
-      height: 72px;
-      margin: 0 auto 18px;
-      border-radius: 20px;
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 20px;
+      border-radius: 22px;
       background: #fef3c7;
       color: #92400e;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 36px;
+      font-size: 38px;
     }
 
     .icon-container.connected {
@@ -67,7 +65,7 @@
     }
 
     h1 {
-      margin: 0 0 8px;
+      margin: 0 0 10px;
       font-size: 22px;
       font-weight: 800;
       letter-spacing: -0.02em;
@@ -75,7 +73,7 @@
 
     p {
       margin: 0 0 20px;
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--muted);
       line-height: 1.5;
     }
@@ -85,7 +83,6 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
-      margin-bottom: 20px;
       text-align: left;
     }
 
@@ -94,11 +91,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .info-row:last-child {
-      margin-bottom: 0;
     }
 
     .info-label {
@@ -110,113 +102,9 @@
     }
 
     .info-val {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
-      word-break: break-all;
-    }
-
-    .btn {
-      width: 100%;
-      padding: 14px 18px;
-      border: none;
-      border-radius: 14px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: opacity 0.15s ease;
-    }
-
-    .btn:active {
-      opacity: 0.85;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-      margin-bottom: 10px;
-    }
-
-    .btn-secondary {
-      background: var(--surface-soft);
       color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-copy {
-      padding: 4px 10px;
-      font-size: 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      cursor: pointer;
-    }
-
-    .scanner-overlay {
-      position: fixed;
-      inset: 0;
-      background: #000000;
-      z-index: 100;
-      display: none;
-      flex-direction: column;
-    }
-
-    .scanner-overlay.active {
-      display: flex;
-    }
-
-    .scanner-header {
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: #ffffff;
-      background: rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(8px);
-      z-index: 10;
-    }
-
-    .scanner-header h2 {
-      margin: 0;
-      font-size: 17px;
-    }
-
-    .close-scanner-btn {
-      background: rgba(255, 255, 255, 0.2);
-      border: none;
-      color: #ffffff;
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      font-size: 20px;
-      cursor: pointer;
-    }
-
-    .scanner-video-container {
-      flex: 1;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .scanner-frame {
-      position: absolute;
-      width: 260px;
-      height: 260px;
-      border: 3px solid var(--primary);
-      border-radius: 24px;
-      box-shadow: 0 0 0 4000px rgba(0, 0, 0, 0.5);
     }
 
     .spinner {
@@ -232,71 +120,24 @@
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--text);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      z-index: 200;
-      display: none;
-    }
   </style>
 </head>
 <body>
-  <div id="toast" class="toast"></div>
-
-  <!-- Main Card -->
-  <div class="card" id="mainCard">
+  <div class="card">
     <div class="spinner" id="loaderSpinner"></div>
     <div class="icon-container" id="iconBox" style="display:none;">📶</div>
 
     <h1 id="titleText">Checking Wi-Fi Connection...</h1>
-    <p id="subText">Please wait while we connect you to the restaurant table menu.</p>
+    <p id="subText">Please wait while we check your local Wi-Fi connection.</p>
 
     <div class="wifi-info-box" id="wifiBox" style="display:none;">
       <div class="info-row">
         <span class="info-label">Wi-Fi Network</span>
         <span class="info-val" id="wifiSsid">--</span>
       </div>
-      <div class="info-row" id="passRow">
-        <span class="info-label">Wi-Fi Password</span>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <span class="info-val" id="wifiPass">--</span>
-          <button class="btn-copy" id="copyPassBtn">Copy</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="actionButtons" style="display:none;">
-      <button class="btn btn-primary" id="openScannerBtn">
-        📷 Scan Wi-Fi QR Code
-      </button>
-      <button class="btn btn-secondary" id="retryBtn">
-        🔄 Check Wi-Fi Connection Again
-      </button>
     </div>
   </div>
 
-  <!-- Camera QR Scanner Overlay -->
-  <div class="scanner-overlay" id="scannerOverlay">
-    <div class="scanner-header">
-      <h2>Scan Wi-Fi QR Code</h2>
-      <button class="close-scanner-btn" id="closeScannerBtn">✕</button>
-    </div>
-    <div class="scanner-video-container">
-      <video id="webcamVideo" playsinline></video>
-      <div class="scanner-frame"></div>
-    </div>
-  </div>
-
-  <script src="https://unpkg.com/jsqr@1.4.0/dist/jsQR.js"></script>
   <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
@@ -304,7 +145,6 @@
       const port = params.get('port') || '8080';
       const table = params.get('table') || '1';
       const ssid = params.get('ssid') || '';
-      const pass = params.get('pass') || '';
 
       const targetMenuUrl = 'http://' + ip + ':' + port + '/?table=' + table;
       const healthApiUrl = 'http://' + ip + ':' + port + '/api/health';
@@ -316,42 +156,7 @@
         subText: document.getElementById('subText'),
         wifiBox: document.getElementById('wifiBox'),
         wifiSsid: document.getElementById('wifiSsid'),
-        wifiPass: document.getElementById('wifiPass'),
-        passRow: document.getElementById('passRow'),
-        copyPassBtn: document.getElementById('copyPassBtn'),
-        actionButtons: document.getElementById('actionButtons'),
-        openScannerBtn: document.getElementById('openScannerBtn'),
-        retryBtn: document.getElementById('retryBtn'),
-        scannerOverlay: document.getElementById('scannerOverlay'),
-        closeScannerBtn: document.getElementById('closeScannerBtn'),
-        webcamVideo: document.getElementById('webcamVideo'),
-        toast: document.getElementById('toast'),
       };
-
-      let isScanning = false;
-      let videoStream = null;
-      let checkInterval = null;
-
-      function showToast(msg) {
-        el.toast.textContent = msg;
-        el.toast.style.display = 'block';
-        setTimeout(() => { el.toast.style.display = 'none'; }, 2800);
-      }
-
-      function renderWifiDetails() {
-        if (ssid) {
-          el.wifiSsid.textContent = ssid;
-          if (pass) {
-            el.wifiPass.textContent = pass;
-            el.passRow.style.display = 'flex';
-          } else {
-            el.passRow.style.display = 'none';
-          }
-          el.wifiBox.style.display = 'block';
-        } else {
-          el.wifiBox.style.display = 'none';
-        }
-      }
 
       async function checkConnection() {
         try {
@@ -386,95 +191,14 @@
       function showWifiAssistant() {
         el.loaderSpinner.style.display = 'none';
         el.iconBox.style.display = 'flex';
-        el.titleText.textContent = 'Connect to Restaurant Wi-Fi';
-        el.subText.textContent = 'You are currently on Mobile Data. Please connect your phone to "' + (ssid || 'restaurant Wi-Fi') + '" to view the menu and place orders.';
-        renderWifiDetails();
-        el.actionButtons.style.display = 'block';
-
-        if (!checkInterval) {
-          checkInterval = setInterval(async () => {
-            await checkConnection();
-          }, 2500);
+        el.titleText.textContent = 'Connect your wifi with restaurant';
+        el.subText.textContent = 'Please connect your phone to "' + (ssid || 'the restaurant Wi-Fi') + '" network to view the menu and place orders.';
+        if (ssid) {
+          el.wifiSsid.textContent = ssid;
+          el.wifiBox.style.display = 'block';
         }
+        setInterval(checkConnection, 2000);
       }
-
-      async function startScanner() {
-        try {
-          videoStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: 'environment' },
-          });
-          el.webcamVideo.srcObject = videoStream;
-          await el.webcamVideo.play();
-          el.scannerOverlay.classList.add('active');
-          isScanning = true;
-          requestAnimationFrame(scanQrFrame);
-        } catch (err) {
-          showToast('Could not access camera. Please allow camera access.');
-        }
-      }
-
-      function stopScanner() {
-        isScanning = false;
-        if (videoStream) {
-          videoStream.getTracks().forEach((t) => t.stop());
-          videoStream = null;
-        }
-        el.scannerOverlay.classList.remove('active');
-      }
-
-      function scanQrFrame() {
-        if (!isScanning) return;
-        const video = el.webcamVideo;
-        if (video.readyState === video.HAVE_ENOUGH_DATA) {
-          const canvas = document.createElement('canvas');
-          canvas.width = video.videoWidth;
-          canvas.height = video.videoHeight;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-          const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-
-          if (window.jsQR) {
-            const code = window.jsQR(imgData.data, imgData.width, imgData.height);
-            if (code && code.data) {
-              handleScannedQr(code.data);
-              return;
-            }
-          }
-        }
-        requestAnimationFrame(scanQrFrame);
-      }
-
-      function handleScannedQr(data) {
-        stopScanner();
-        showToast('QR Code Scanned!');
-        if (data.startsWith('WIFI:')) {
-          const ssidMatch = data.match(/S:([^;]+)/);
-          const passMatch = data.match(/P:([^;]+)/);
-          if (ssidMatch && ssidMatch[1]) {
-            el.wifiSsid.textContent = ssidMatch[1].replace(/\\/g, '');
-            if (passMatch && passMatch[1]) {
-              el.wifiPass.textContent = passMatch[1].replace(/\\/g, '');
-              el.passRow.style.display = 'flex';
-            }
-            el.wifiBox.style.display = 'block';
-          }
-        }
-        showToast('Connect to Wi-Fi now — checking connection...');
-        checkConnection();
-      }
-
-      el.copyPassBtn.addEventListener('click', () => {
-        const text = el.wifiPass.textContent;
-        navigator.clipboard.writeText(text);
-        showToast('Wi-Fi Password copied to clipboard!');
-      });
-
-      el.openScannerBtn.addEventListener('click', startScanner);
-      el.closeScannerBtn.addEventListener('click', stopScanner);
-      el.retryBtn.addEventListener('click', () => {
-        showToast('Checking Wi-Fi connection...');
-        checkConnection();
-      });
 
       initCheck();
     })();
